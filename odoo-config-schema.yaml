@@ -1,0 +1,20 @@
+type: object
+required: ["odoo_webhook", "channel_mappings", "user_mappings"]
+properties:
+  odoo_webhook:
+    type: string
+    description: "The webhook URL to post Matrix messages to Odoo."
+  channel_mappings:
+    type: object
+    description: "Mapping of Odoo channel IDs to Matrix room IDs."
+    patternProperties:
+      "^[0-9]+$":   # Odoo channel IDs must be numeric
+        type: string
+        description: "Matrix room ID"
+  user_mappings:
+    type: object
+    description: "Mapping of Odoo user IDs to Matrix user IDs."
+    patternProperties:
+      "^[0-9]+$":
+        type: string
+        description: "Matrix user ID"

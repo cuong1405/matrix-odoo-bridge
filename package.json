@@ -1,0 +1,27 @@
+{
+  "name": "matrix-odoo-bridge",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start:bridge": "node index.js -p 9000 -c odoo-config.yaml",
+    "start:tunnel": "ngrok http 9898 --config ./ngrok-odoo.yml",
+    "start": "npm run start:bridge & npm run start:tunnel"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.12.2",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "matrix-appservice-bridge": "^11.1.0",
+    "request": "^2.88.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.38.0",
+    "eslint": "^9.38.0",
+    "globals": "^16.4.0"
+  }
+}
